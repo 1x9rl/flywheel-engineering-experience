@@ -1,31 +1,29 @@
-# FLYWHEEL — Engineering Experience 2026
+# FLYWHEEL FW—125 — Engineering Experience 2026
 
-An interactive, mobile-responsive engineering showcase for a stationary flywheel exhibition model.
+A premium, responsive interactive engineering showcase for a stationary flywheel exhibition project.
 
-## Features
-- Interactive 3D flywheel with orbit controls, rotation toggle and exploded-view interaction
-- Industrial graphite and brushed-metal visual language
-- Design dimensions, theoretical calculations and assumptions
-- Manufacturing sequence and engineering applications
-- Safety note for stationary exhibition use
-- Responsive layout for iPhone, tablet and desktop
+## Experience
+- Parametric 3D lathe profile with concentric stepped recesses
+- Orbit controls for touch, mouse and trackpad
+- Virtual RPM control with live angular velocity, kinetic energy and angular momentum calculations
+- Section guide highlighting the stepped recess geometry
+- Engineering dimensions, schematic section drawing and material assumptions
+- Six interactive manufacturing stages with tooling and quality gates
+- Real-world application cards and stationary-display safety guidance
+- Responsive industrial graphite, steel and warm-metal design
 
-## Local development
+## Development
 ```bash
 npm install
 npm run dev
-```
-
-## Production build
-```bash
 npm run build
 ```
 
 ## Deployment
-Import this repository into Vercel or Cloudflare Pages. Use the Vite preset, build command `npm run build`, and output directory `dist`.
+Vite project. Build command: `npm run build`. Output directory: `dist`.
 
-## Engineering data note
-The current model and calculations use the project brief's interpreted dimensions: Ø125 mm outer diameter, 28 mm final thickness, concentric Ø38 × 14 mm and Ø16 × 13 mm stepped recesses. Density is assumed as 7,850 kg/m³. The estimated mass and inertia are theoretical and must be checked against the actual machined component. The 300 rpm energy example is illustrative only and is not an approved operating speed. Physical demonstration is intended to remain stationary unless independently verified for safe operation.
+## Engineering assumptions
+Interpreted dimensions: Ø125 mm outside diameter, 28 mm final thickness, concentric Ø38 × 14 mm and Ø16 × 13 mm stepped recesses. Density assumed as 7,850 kg/m³. Theoretical mass is approximately 2.552 kg and axial moment of inertia approximately 0.005245 kg·m². These are not measured values. The 1 mm remaining base thickness is a critical drawing interpretation and must be confirmed before machining. The virtual RPM control is educational only and does not specify a safe physical operating speed.
 
 ## Team
-Add confirmed team member names and course details before public presentation.
+Add confirmed team member names and university details before public exhibition.
