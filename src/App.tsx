@@ -131,6 +131,19 @@ function App() {
       <div className="hero-side"><div className="hero-index"><span>FEATURED COMPONENT</span><strong>FW—125</strong><small>STEEL / TURNED DISC</small></div><div className="hero-vertical">ENGINEERING EXPERIENCE · UNIVERSITY PROJECT</div></div>
     </section>
 
+    <section className="opening-team" aria-label="Project team">
+      <div className="opening-team-head">
+        <div><span className="section-kicker">THE PEOPLE BEHIND THE PROJECT</span><h2>MEET THE <em>TEAM.</em></h2></div>
+        <span className="opening-team-code">FW—125 / TEAM ROSTER</span>
+      </div>
+      <div className="opening-team-grid">
+        <article className="opening-member"><span className="member-index">01</span><div><strong lang="ar">محمد مهدي مؤيد</strong><small>70_A</small></div><span className="member-mark">M</span></article>
+        <article className="opening-member"><span className="member-index">02</span><div><strong lang="ar">محمد عبد الغني عبد الرزاق</strong><small>65_A</small></div><span className="member-mark">M</span></article>
+        <article className="opening-member"><span className="member-index">03</span><div><strong lang="ar">مصطفى احمد سعيد</strong><small>74_A</small></div><span className="member-mark">M</span></article>
+        <article className="opening-member featured-member"><span className="member-index">04</span><div><strong lang="ar">مهدي صلاح يحيى</strong><small>79_A</small></div><span className="member-mark">M</span></article>
+      </div>
+    </section>
+
     <section className="model-section" id="model">
       <div className="model-head"><div><div className="section-kicker">01 / INTERACTIVE DIGITAL TWIN</div><h2>MEET THE <em>FLYWHEEL.</em></h2></div><p>Drag to inspect. Change the virtual speed. Switch on the section guide to understand the stepped recess.</p></div>
       <div className="model-stage">
@@ -207,7 +220,7 @@ function App() {
 
     <section className="principle-band"><div className="principle-icon"><Target size={25} /></div><div><span>THE TAKEAWAY</span><h2>DESIGN. MACHINE. MEASURE. UNDERSTAND.</h2><p>A physical component becomes an engineering project when every dimension, process and assumption can be explained.</p></div></section>
     <section className="safety-strip"><ShieldCheck size={22} /><div><strong>SAFETY FIRST — STATIONARY EXHIBITION MODEL</strong><p>This digital experience is a virtual demonstration. Keep the physical flywheel stationary unless the material, remaining base thickness, balance, mounting, guarding and safe operating speed have been independently verified by the responsible supervisor.</p></div></section>
-    <section className="team section-pad" id="team"><div className="section-kicker">05 / THE PEOPLE BEHIND THE ENGINEERING</div><div className="team-content"><div><h2>BUILT BY<br /><em>ENGINEERS.</em></h2><p>A student engineering showcase celebrating design thinking, workshop practice and mechanical fundamentals.</p></div><div className="team-placeholder"><span>PROJECT ID / FW—125</span><strong>THE PROJECT TEAM</strong><small>Team names and university details will be added after confirmation.</small><div className="team-rule" /></div></div></section>
+    <section className="team section-pad" id="team"><div className="section-kicker">05 / THE PEOPLE BEHIND THE ENGINEERING</div><div className="team-content"><div><h2>BUILT BY<br /><em>ENGINEERS.</em></h2><p>Four contributors. One engineering study. A shared focus on design, manufacturing and mechanical fundamentals.</p></div><div className="team-placeholder"><span>PROJECT ID / FW—125</span><strong>PROJECT TEAM · 2026</strong><small>Mechanical Engineering · Stage III</small><div className="team-rule" /></div></div></section>
     <footer className="footer"><a className="brand" href="#top"><span className="brand-mark">F</span><span>FLYWHEEL<span className="brand-sub">ENGINEERING EXPERIENCE 2026</span></span></a><span>MECHANICAL ENGINEERING · 2026</span><button onClick={() => scrollTo('top')}>BACK TO TOP ↑</button></footer>
   </main>
 }
