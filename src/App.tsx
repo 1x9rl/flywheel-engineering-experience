@@ -40,8 +40,8 @@ function FlywheelModel({ rpm, running, section }: ModelProps) {
       <meshStandardMaterial color={section ? '#e5b66d' : '#4a5556'} metalness={0.8} roughness={0.25} emissive={section ? '#6d4317' : '#000000'} emissiveIntensity={section ? 0.6 : 0} />
     </mesh>
     {section && <group>
-      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0.115, 0]}><torusGeometry args={[0.304, 0.012, 10, 120]}><meshBasicMaterial color="#e5b66d" /></torusGeometry></mesh>
-      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.105, 0]}><torusGeometry args={[0.128, 0.01, 10, 100]}><meshBasicMaterial color="#e5b66d" /></torusGeometry></mesh>
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0.115, 0]}><torusGeometry args={[0.304, 0.012, 10, 120]} /><meshBasicMaterial color="#e5b66d" /></mesh>
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.105, 0]}><torusGeometry args={[0.128, 0.01, 10, 100]} /><meshBasicMaterial color="#e5b66d" /></mesh>
     </group>}
   </group>
 }
