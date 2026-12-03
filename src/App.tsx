@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { ContactShadows, Environment, OrbitControls, PerspectiveCamera, Float } from '@react-three/drei'
 import * as THREE from 'three'
@@ -88,13 +88,27 @@ function App() {
   const [activeProcess, setActiveProcess] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [cameraKey, setCameraKey] = useState(0)
+  const [presentationMode, setPresentationMode] = useState(false)
+  useEffect(() => {
+    const syncFullscreen = () => setPresentationMode(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', syncFullscreen)
+    return () => document.removeEventListener('fullscreenchange', syncFullscreen)
+  }, [])
+  const togglePresentation = async () => {
+    try {
+      if (!document.fullscreenElement) await document.documentElement.requestFullscreen()
+      else await document.exitFullscreen()
+    } catch {
+      setPresentationMode(false)
+    }
+  }
   const [activeTab, setActiveTab] = useState('geometry')
   const omega = rpm * 2 * Math.PI / 60
   const energy = 0.5 * I * omega * omega
   const momentum = I * omega
   const scrollTo = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); setMenuOpen(false) }
 
-  return <main>
+  return <main className={presentationMode ? "presentation-mode" : ""}>
     <div className="topline"><span>MECHANICAL ENGINEERING / STAGE III</span><span>DESIGN STUDY · 2026</span></div>
     <nav className="nav">
       <a className="brand" href="#top"><span className="brand-mark">F</span><span>FLYWHEEL<span className="brand-sub">ENGINEERING EXPERIENCE 2026</span></span></a>
@@ -120,7 +134,7 @@ function App() {
     <section className="model-section" id="model">
       <div className="model-head"><div><div className="section-kicker">01 / INTERACTIVE DIGITAL TWIN</div><h2>MEET THE <em>FLYWHEEL.</em></h2></div><p>Drag to inspect. Change the virtual speed. Switch on the section guide to understand the stepped recess.</p></div>
       <div className="model-stage">
-        <div className="model-meta"><span>FIG. 01 — PARAMETRIC FORM</span><span>Ø125 × 28 MM</span></div>
+        <div className="model-meta"><span>FIG. 01 — PARAMETRIC FORM</span><span className="model-meta-center">Ø125 × 28 MM · STEEL STUDY</span><button className="presentation-toggle" onClick={togglePresentation}>{presentationMode ? 'EXIT PRESENTATION' : 'ENTER PRESENTATION'} <ArrowUpRight size={13}/></button></div>
         <div className="canvas-wrap">
           <Canvas shadows dpr={[1, 1.7]}><Scene rpm={rpm} running={running} section={section} cameraKey={cameraKey} /></Canvas>
           <div className="model-crosshair">+</div><div className="model-callout callout-a"><span>01</span> OUTER RIM <b>Ø125 mm</b></div><div className="model-callout callout-b"><span>02</span> STEPPED RECESS <b>Ø38 / Ø16</b></div><div className="model-caption">DIGITAL MODEL · NOT TO SCALE FOR INSPECTION</div>
@@ -134,6 +148,7 @@ function App() {
           <div className="simulation-title"><div><span className="section-kicker">VIRTUAL ROTATION CONTROL</span><strong>{rpm.toLocaleString()} <small>RPM</small></strong></div><div className="sim-state"><span className={running ? 'sim-dot active' : 'sim-dot'} />{running ? 'SIMULATION ACTIVE' : 'PAUSED'}</div></div>
           <input aria-label="Virtual rotational speed in RPM" type="range" min="0" max="900" step="10" value={rpm} onChange={e => setRpm(Number(e.target.value))} />
           <div className="range-labels"><span>0 RPM</span><span>450 RPM</span><span>900 RPM</span></div>
+          <div className="simulation-context"><span>LIVE ENGINEERING TELEMETRY</span><span>INERTIA BASIS · 0.00524511 kg·m²</span></div>
           <div className="simulation-readouts">
             <div><span>ANGULAR VELOCITY</span><strong>{omega.toFixed(2)} <small>rad/s</small></strong></div>
             <div><span>THEORETICAL ENERGY</span><strong>{energy.toFixed(2)} <small>J</small></strong></div>
