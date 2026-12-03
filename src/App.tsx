@@ -21,7 +21,7 @@ function FlywheelModel({ rpm, running, section }: ModelProps) {
   })
   return <group ref={group} scale={1.18}>
     <mesh geometry={geometry} castShadow receiveShadow>
-      <meshPhysicalMaterial color="#aeb8b8" metalness={0.92} roughness={0.22} clearcoat={0.7} clearcoatRoughness={0.2} />
+      <meshPhysicalMaterial color="#9ca8a7" metalness={0.96} roughness={0.29} clearcoat={0.9} clearcoatRoughness={0.12} reflectivity={1} />
     </mesh>
     <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0.215, 0]}>
       <torusGeometry args={[0.985, 0.009, 10, 160]} />
@@ -35,6 +35,13 @@ function FlywheelModel({ rpm, running, section }: ModelProps) {
       <torusGeometry args={[0.304, section ? 0.009 : 0.004, 10, 120]} />
       <meshStandardMaterial color={section ? '#e5b66d' : '#596365'} metalness={0.8} roughness={0.28} emissive={section ? '#6d4317' : '#000000'} emissiveIntensity={section ? 0.6 : 0} />
     </mesh>
+    {/* Fine concentric turning marks: surface finish detail only, not added geometry. */}
+    {Array.from({ length: 11 }, (_, i) => 0.39 + i * 0.054).map((radius, i) => (
+      <mesh key={i} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.2245, 0]}>
+        <torusGeometry args={[radius, 0.00115, 5, 160]} />
+        <meshStandardMaterial color={i % 2 ? '#7d8988' : '#d0d7d2'} metalness={1} roughness={0.34} />
+      </mesh>
+    ))}
     <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
       <torusGeometry args={[0.128, section ? 0.008 : 0.003, 10, 100]} />
       <meshStandardMaterial color={section ? '#e5b66d' : '#4a5556'} metalness={0.8} roughness={0.25} emissive={section ? '#6d4317' : '#000000'} emissiveIntensity={section ? 0.6 : 0} />
@@ -49,11 +56,11 @@ function FlywheelModel({ rpm, running, section }: ModelProps) {
 function Scene({ rpm, running, section, cameraKey }: ModelProps & { cameraKey: number }) {
   return <>
     <color attach="background" args={['#111719']} />
-    <PerspectiveCamera key={cameraKey} makeDefault position={[2.8, 2.15, 3.5]} fov={34} />
-    <ambientLight intensity={0.7} />
-    <spotLight position={[4, 6, 4]} intensity={115} angle={0.36} penumbra={0.9} castShadow />
-    <spotLight position={[-4, 2, -3]} intensity={55} color="#8da7ad" angle={0.55} />
-    <pointLight position={[0, -2, 3]} intensity={16} color="#e5b66d" />
+    <PerspectiveCamera key={cameraKey} makeDefault position={[3.15, 2.55, 4.1]} fov={32} />
+    <ambientLight intensity={0.42} />
+    <spotLight position={[4, 6, 4]} intensity={155} angle={0.32} penumbra={0.95} castShadow />
+    <spotLight position={[-4, 2, -3]} intensity={82} color="#b9c9c4" angle={0.55} />
+    <pointLight position={[0, -2, 3]} intensity={24} color="#e5b66d" /><pointLight position={[2, 1, -3]} intensity={22} color="#dce5df" />
     <Float speed={0.6} rotationIntensity={0.025} floatIntensity={0.08}><FlywheelModel rpm={rpm} running={running} section={section} /></Float>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.12, 0]} receiveShadow>
       <planeGeometry args={[200, 200]} /><meshStandardMaterial color="#171e20" metalness={0.42} roughness={0.72} />
